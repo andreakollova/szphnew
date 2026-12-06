@@ -219,7 +219,7 @@ async function getRecentArticles() {
 
 async function getRecentSvkMatches() {
   const sb = getSupabase();
-  const { data } = await sb.from("matches").select("*").eq("site", "szph").eq("status", "finished").or("home_short.eq.SVK,away_short.eq.SVK").order("date", { ascending: false }).limit(3);
+  const { data } = await sb.from("matches").select("*").eq("site", "szph").eq("status", "finished").or("home_short.eq.SVK,away_short.eq.SVK").order("date", { ascending: false }).limit(5);
   return data ?? [];
 }
 
@@ -544,48 +544,65 @@ export default async function ArticleDetailPage({ params }: Props) {
               <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>Dresy, merch a vybavenie</p>
             </Link>
 
-            {/* Posledné zápasy SVK */}
+            {/* Posledné zápasy SVK — same layout as homepage */}
             {svkMatches.length > 0 && (
               <div className="mb-4">
-                <p className="font-garet font-bold italic text-[#051937] mb-2 uppercase" style={{ fontSize: "13px", letterSpacing: "0.04em" }}>
+                <p className="font-garet font-bold italic text-[#051937] mb-2 uppercase" style={{ fontSize: "14px", letterSpacing: "0.04em" }}>
                   Posledné zápasy SVK
                 </p>
-                <div className="flex flex-col gap-1.5">
-                  {svkMatches.map((m: any) => {
+                <div className="flex flex-col gap-1.5 overflow-hidden" style={{ borderRadius: "3px" }}>
+                  {svkMatches.map((m: any, i: number) => {
                     const d = new Date(m.date);
                     return (
-                      <Link key={m.id} href={`/zapasy/${m.id}`} className="block bg-white" style={{ padding: "8px 12px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
+                      <Link key={m.id || i} href={`/zapasy/${m.id}`} className="group block bg-white cursor-pointer" style={{ padding: "10px 16px 14px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
                         <div className="flex flex-col items-center mb-1">
-                          <span className="font-bold uppercase text-[#051937] text-center" style={{ fontSize: "7px", letterSpacing: "0.08em" }}>
+                          <img src="/images/logo-eurohockey.png" alt="" style={{ width: 24, height: 24, objectFit: "contain", marginBottom: 2 }} />
+                          <span className="font-bold uppercase text-[#051937] text-center" style={{ fontSize: "8px", letterSpacing: "0.08em", lineHeight: 1.3 }}>
                             {m.league?.split(" ").slice(0,4).join(" ") || "Zápas"}
                           </span>
                         </div>
+                        <p className="text-center font-bold text-[#051937]" style={{ fontSize: "12px" }}>
+                          {d.getDate()} {d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}
+                        </p>
                         <div className="flex items-center gap-2">
                           <div className="flex flex-col items-center flex-1 min-w-0">
                             {m.home_logo?.startsWith("flag:") ? (
-                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 28, height: 18 }}>
-                                <img src={`https://flagcdn.com/w80/${m.home_logo.replace("flag:","")}.png`} alt="" width={28} height={18} style={{ width: 28, height: 18, objectFit: "cover" }} />
+                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 36, height: 24 }}>
+                                <img src={`https://flagcdn.com/w80/${m.home_logo.replace("flag:","")}.png`} alt="" width={36} height={24} style={{ width: 36, height: 24, objectFit: "cover" }} />
+                              </div>
+                            ) : m.home_logo ? (
+                              <div className="shrink-0" style={{ width: 32, height: 32 }}>
+                                <img src={m.home_logo} alt="" width={32} height={32} style={{ width: 32, height: 32, objectFit: "contain" }} />
                               </div>
                             ) : null}
-                            <span className="font-bold text-[#051937] mt-0.5" style={{ fontSize: "9px" }}>{m.home_short}</span>
+                            <span className="font-bold text-[#051937] mt-1" style={{ fontSize: "11px" }}>{m.home_short}</span>
                           </div>
-                          <span style={{ fontSize: "14px", fontWeight: 800, color: "#051937" }}>{m.home_score}-{m.away_score}</span>
+                          <div className="shrink-0 flex flex-col items-center px-1">
+                            <span style={{ fontSize: "20px", fontWeight: 800, lineHeight: 1, color: "#051937" }}>{m.home_score}-{m.away_score}</span>
+                          </div>
                           <div className="flex flex-col items-center flex-1 min-w-0">
                             {m.away_logo?.startsWith("flag:") ? (
-                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 28, height: 18 }}>
-                                <img src={`https://flagcdn.com/w80/${m.away_logo.replace("flag:","")}.png`} alt="" width={28} height={18} style={{ width: 28, height: 18, objectFit: "cover" }} />
+                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 36, height: 24 }}>
+                                <img src={`https://flagcdn.com/w80/${m.away_logo.replace("flag:","")}.png`} alt="" width={36} height={24} style={{ width: 36, height: 24, objectFit: "cover" }} />
+                              </div>
+                            ) : m.away_logo ? (
+                              <div className="shrink-0" style={{ width: 32, height: 32 }}>
+                                <img src={m.away_logo} alt="" width={32} height={32} style={{ width: 32, height: 32, objectFit: "contain" }} />
                               </div>
                             ) : null}
-                            <span className="font-bold text-[#051937] mt-0.5" style={{ fontSize: "9px" }}>{m.away_short}</span>
+                            <span className="font-bold text-[#051937] mt-1" style={{ fontSize: "11px" }}>{m.away_short}</span>
                           </div>
                         </div>
+                        <p className="text-center mt-2 font-bold text-[#051937] underline underline-offset-2" style={{ fontSize: "9px", letterSpacing: "0.08em" }}>
+                          DETAIL ZÁPASU
+                        </p>
                       </Link>
                     );
                   })}
                 </div>
-                <Link href="/zapasy" className="flex items-center justify-center gap-1 mt-2 font-bold text-[#051937]" style={{ fontSize: "10px" }}>
+                <Link href="/zapasy" className="flex items-center justify-center gap-1 mt-4 font-bold text-[#051937]" style={{ fontSize: "11px" }}>
                   ZÁPASOVÉ CENTRUM
-                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                 </Link>
               </div>
             )}

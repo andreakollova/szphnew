@@ -375,7 +375,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
     <div className={cn("notranslate", className)}>
       {/* Controls */}
       <div className="mb-6">
-        <div className="flex items-center gap-0 flex-wrap" style={{ borderBottom: "1px solid rgba(1,45,116,0.08)" }}>
+        <div className="flex items-center gap-0 flex-wrap">
           {([
             { key: "liga", label: "Liga", logo: "/images/logo-liga.webp" },
             { key: "reprezentacia", label: "Reprezentácia", logo: "/images/logo-reprezentacia.webp", logoInactive: "/images/logo-reprezentacia-color.webp" },
