@@ -387,25 +387,22 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 key={tab.key}
                 onClick={() => toggleSection(tab.key)}
                 className={cn(
-                  "flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 font-bold uppercase transition-all",
+                  "flex flex-col items-center gap-1 px-5 sm:px-6 pt-3 pb-2 font-bold uppercase transition-all",
                   active ? "text-[#051937]" : "text-[#94a3b8]"
                 )}
                 style={{
                   fontSize: "12px", letterSpacing: "0.08em",
-                  background: "#ffffff",
-                  border: active ? "2px solid #012d74" : "1px solid rgba(1,45,116,0.08)",
-                  borderRadius: "24px",
+                  background: "transparent",
+                  border: "none",
                 }}
               >
-                {active && (
-                  <svg className="h-3.5 w-3.5 text-[#012d74] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                )}
-                <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.4 }}>
-                  <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
+                <div className="flex items-center gap-2.5">
+                  <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.35 }}>
+                    <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
+                  </div>
+                  {tab.label}
                 </div>
-                {tab.label}
+                <div style={{ width: active ? 24 : 0, height: 3, background: "#012d74", borderRadius: 2, transition: "width 0.2s" }} />
               </button>
             );
           })}
