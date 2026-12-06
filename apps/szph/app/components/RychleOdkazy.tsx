@@ -54,6 +54,7 @@ export function RychleOdkazy() {
           alt="Staň sa súčasťou hry"
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
+          style={{ objectPosition: "center 20%" }}
           sizes="300px"
         />
         <div

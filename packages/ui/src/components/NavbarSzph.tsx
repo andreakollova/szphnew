@@ -639,7 +639,7 @@ export function NavbarSzph({ announcement }: NavbarSzphProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-1 px-3 py-2 text-[11px] font-extrabold uppercase tracking-wide transition-colors duration-300 rounded-lg whitespace-nowrap",
+                      "flex items-center gap-1 px-3 py-2 text-[12px] font-extrabold uppercase tracking-wide transition-colors duration-300 rounded-lg whitespace-nowrap",
                       activeMega === item.href ? "text-[#051937]" : "text-[#051937] hover:text-[#012d74]"
                     )}
                   >
