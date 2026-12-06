@@ -43,9 +43,6 @@ export function RychleOdkazy() {
 
       {/* Najčítanejšie */}
       <div className="mt-4">
-        <h3 className="font-garet font-bold italic text-[#051937] uppercase mb-3" style={{ fontSize: "14px", letterSpacing: "0.04em" }}>
-          Najčítanejšie články
-        </h3>
         <div className="flex items-center gap-0 mb-3" style={{ borderBottom: "1px solid rgba(1,45,116,0.08)" }}>
           {([
             { key: "day" as const, label: "Deň" },
