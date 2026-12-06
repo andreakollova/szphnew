@@ -33,58 +33,68 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
 
   return (
     <Link href={matchUrl} className="absolute hidden lg:flex flex-col" style={{
-      right: "4%", top: "30%", width: "clamp(260px, 19vw, 340px)",
-      background: "rgba(5,25,55,0.85)",
+      right: "4%", top: "28%", width: "clamp(280px, 20vw, 380px)",
+      background: "rgba(255,255,255,0.97)",
       backdropFilter: "blur(16px)",
       WebkitBackdropFilter: "blur(16px)",
       borderRadius: "3px",
-      border: "1px solid rgba(255,255,255,0.08)",
-      boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
+      boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
     }}>
-      {/* Countdown bar */}
-      <div className="flex items-center" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+      {/* Gradient bar */}
+      <div style={{ height: 3, background: "linear-gradient(to right, #d80027, #012d74)" }} />
+
+      {/* Header */}
+      <div className="text-center" style={{ padding: "clamp(16px, 1.4vw, 24px) clamp(20px, 1.6vw, 32px) clamp(8px, 0.6vw, 12px)" }}>
+        <p className="font-garet font-bold italic uppercase text-[#051937]" style={{ fontSize: "clamp(16px, 1.3vw, 24px)", letterSpacing: "0.04em" }}>
+          Najbližší zápas
+        </p>
+        <p className="font-bold uppercase text-[#64748b] mt-1" style={{ fontSize: "clamp(8px, 0.6vw, 11px)", letterSpacing: "0.1em" }}>
+          {nextMatch.league || "Zápas"}
+        </p>
+      </div>
+
+      {/* Countdown */}
+      <div className="flex items-center mx-4" style={{ background: "#051937", borderRadius: "3px" }}>
         {[
-          { val: countdown.days, label: "D" },
-          { val: countdown.hours, label: "H" },
-          { val: countdown.mins, label: "M" },
+          { val: countdown.days, label: "DNÍ" },
+          { val: countdown.hours, label: "HOD" },
+          { val: countdown.mins, label: "MIN" },
         ].map((u, i) => (
-          <div key={i} className="flex items-center justify-center gap-1 flex-1 py-2.5" style={{ borderRight: i < 2 ? "1px solid rgba(255,255,255,0.08)" : undefined }}>
-            <span className="font-garet font-bold italic text-white" style={{ fontSize: "clamp(16px, 1.4vw, 26px)", lineHeight: 1 }}>{String(u.val).padStart(2, "0")}</span>
-            <span className="font-bold text-white/40 uppercase" style={{ fontSize: "clamp(7px, 0.5vw, 9px)" }}>{u.label}</span>
+          <div key={i} className="flex flex-col items-center flex-1 py-3" style={{ borderRight: i < 2 ? "1px solid rgba(255,255,255,0.1)" : undefined }}>
+            <span className="font-garet font-bold italic text-white" style={{ fontSize: "clamp(22px, 1.8vw, 36px)", lineHeight: 1 }}>{String(u.val).padStart(2, "0")}</span>
+            <span className="font-bold text-white/50 uppercase mt-0.5" style={{ fontSize: "clamp(7px, 0.5vw, 9px)", letterSpacing: "0.1em" }}>{u.label}</span>
           </div>
         ))}
       </div>
 
       {/* Teams */}
-      <div className="flex items-center justify-center gap-3" style={{ padding: "clamp(16px, 1.4vw, 24px) clamp(16px, 1.4vw, 28px)" }}>
+      <div className="flex items-center justify-center gap-4" style={{ padding: "clamp(18px, 1.5vw, 28px) clamp(20px, 1.6vw, 32px)" }}>
         <div className="flex flex-col items-center flex-1">
-          <div className="overflow-hidden rounded-full" style={{ width: "clamp(48px, 3.8vw, 68px)", height: "clamp(48px, 3.8vw, 68px)", border: "2px solid rgba(255,255,255,0.15)" }}>
+          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "2px solid #e2e8f0" }}>
             {homeLogo && <img src={homeLogo} alt="" className="w-full h-full object-cover" />}
           </div>
-          <p className="font-bold text-white text-center mt-2" style={{ fontSize: "clamp(10px, 0.8vw, 15px)" }}>{clean(nextMatch.home_short || nextMatch.home_team)}</p>
+          <p className="font-garet font-bold text-[#051937] text-center mt-2" style={{ fontSize: "clamp(12px, 1vw, 18px)" }}>{clean(nextMatch.home_short || nextMatch.home_team)}</p>
         </div>
-        <div className="shrink-0 flex flex-col items-center gap-1">
-          <span className="font-garet font-bold italic text-white/40" style={{ fontSize: "clamp(10px, 0.8vw, 14px)" }}>VS</span>
-        </div>
+        <span className="font-garet font-bold italic text-[#051937]/30 shrink-0" style={{ fontSize: "clamp(12px, 1vw, 16px)" }}>VS</span>
         <div className="flex flex-col items-center flex-1">
-          <div className="overflow-hidden rounded-full" style={{ width: "clamp(48px, 3.8vw, 68px)", height: "clamp(48px, 3.8vw, 68px)", border: "2px solid rgba(255,255,255,0.15)" }}>
+          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "2px solid #e2e8f0" }}>
             {awayLogo && <img src={awayLogo} alt="" className="w-full h-full object-cover" />}
           </div>
-          <p className="font-bold text-white text-center mt-2" style={{ fontSize: "clamp(10px, 0.8vw, 15px)" }}>{clean(nextMatch.away_short || nextMatch.away_team)}</p>
+          <p className="font-garet font-bold text-[#051937] text-center mt-2" style={{ fontSize: "clamp(12px, 1vw, 18px)" }}>{clean(nextMatch.away_short || nextMatch.away_team)}</p>
         </div>
       </div>
 
-      {/* Info footer */}
-      <div className="flex items-center gap-3" style={{ padding: "clamp(10px, 0.8vw, 16px) clamp(16px, 1.4vw, 28px)", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+      {/* Footer — date + venue + QR */}
+      <div className="flex items-center gap-3" style={{ padding: "clamp(12px, 1vw, 18px) clamp(20px, 1.6vw, 32px)", borderTop: "1px solid rgba(1,45,116,0.06)" }}>
         <div className="flex-1">
-          <p className="font-bold text-white" style={{ fontSize: "clamp(9px, 0.7vw, 12px)" }}>
+          <p className="font-bold text-[#051937]" style={{ fontSize: "clamp(11px, 0.9vw, 15px)" }}>
             {day}. {month} · {time}
           </p>
-          <p className="text-white/40 font-semibold mt-0.5" style={{ fontSize: "clamp(7px, 0.55vw, 10px)" }}>
-            {nextMatch.league || "Zápas"}{nextMatch.venue ? ` · ${nextMatch.venue}` : ""}
-          </p>
+          {nextMatch.venue && (
+            <p className="text-[#64748b] font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
+          )}
         </div>
-        <div style={{ width: "clamp(32px, 2.5vw, 44px)", height: "clamp(32px, 2.5vw, 44px)", background: "#fff", borderRadius: "3px", padding: "2px" }}>
+        <div style={{ width: "clamp(36px, 2.8vw, 50px)", height: "clamp(36px, 2.8vw, 50px)", background: "#fff", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px", padding: "2px" }}>
           <img src={qrUrl} alt="QR" className="w-full h-full object-contain" />
         </div>
       </div>

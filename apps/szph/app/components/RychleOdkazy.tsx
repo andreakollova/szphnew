@@ -15,12 +15,12 @@ export function RychleOdkazy() {
           alt="Začni hrať"
           fill
           className="object-cover"
-          style={{ objectPosition: "center 25%" }}
+          style={{ objectPosition: "center 40%" }}
           sizes="320px"
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(5,25,55,0.9) 0%, rgba(5,25,55,0.4) 50%, transparent 80%)" }}
+          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.6) 50%, rgba(1,45,116,0.2) 85%)" }}
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-2.5" style={{ fontSize: "18px" }}>
