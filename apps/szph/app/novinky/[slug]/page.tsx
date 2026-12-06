@@ -217,6 +217,12 @@ async function getRecentArticles() {
   return data ?? [];
 }
 
+async function getUpcomingMatches() {
+  const sb = getSupabase();
+  const { data } = await sb.from("matches").select("*").eq("site", "szph").eq("status", "scheduled").order("date", { ascending: true }).limit(3);
+  return data ?? [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticle(slug);
@@ -390,9 +396,10 @@ function renderContent(content: string, galleries?: any[]) {
 export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
 
-  const [article, recentArticles] = await Promise.all([
+  const [article, recentArticles, upcomingMatches] = await Promise.all([
     getArticle(slug),
     getRecentArticles(),
+    getUpcomingMatches(),
   ]);
 
   if (!article) notFound();
@@ -525,7 +532,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="hidden lg:block self-start sticky top-[120px]">
+          <aside className="hidden lg:block self-start sticky top-[120px]" style={{ marginTop: "-4px" }}>
             {/* Hockey banner */}
             <Link href="/zacni-hrat" className="block px-5 py-4 mb-3" style={{ borderRadius: "3px", background: "#051937" }}>
               <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>CHCEM ZAČAŤ HRAŤ</h3>
@@ -537,7 +544,32 @@ export default async function ArticleDetailPage({ params }: Props) {
               <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>Dresy, merch a vybavenie</p>
             </Link>
 
-            <div className="flex flex-col gap-0" style={{ background: "#fff", borderRadius: "8px", overflow: "hidden", boxShadow: "0 1px 3px rgba(1,45,116,0.06)" }}>
+            {/* Najbližšie zápasy */}
+            {upcomingMatches.length > 0 && (
+              <div className="mb-4">
+                <p className="font-garet font-bold italic text-[#051937] mb-2 uppercase" style={{ fontSize: "13px", letterSpacing: "0.04em" }}>
+                  Najbližšie zápasy
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {upcomingMatches.map((m: any) => {
+                    const d = new Date(m.date);
+                    const dateStr = `${d.getDate()}. ${d.getMonth() + 1}.`;
+                    const time = m.match_time || d.toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" });
+                    return (
+                      <Link key={m.id} href={`/zapasy/${m.id}`} className="flex items-center gap-2 py-2 px-3" style={{ background: "#f9fafb", borderRadius: "3px" }}>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold text-[#051937] truncate" style={{ fontSize: "11px" }}>{m.home_short || m.home_team} vs {m.away_short || m.away_team}</p>
+                          <p className="text-[#051937] font-semibold" style={{ fontSize: "9px" }}>{dateStr} · {time}</p>
+                        </div>
+                        <svg className="h-3 w-3 text-[#051937] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-col gap-0" style={{ background: "#fff", borderRadius: "3px", overflow: "hidden", border: "1px solid rgba(1,45,116,0.06)" }}>
               {/* Header */}
               <div className="px-5 py-4" style={{ borderBottom: "1px solid rgba(1,45,116,0.06)" }}>
                 <p className="font-garet font-bold italic text-[#051937] uppercase" style={{ fontSize: "13px", letterSpacing: "0.03em" }}>
