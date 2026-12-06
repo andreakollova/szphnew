@@ -16,11 +16,11 @@ export function RychleOdkazy() {
             alt="Začni hrať"
             fill
             className="object-cover"
-            style={{ objectPosition: "center 15%" }}
+            style={{ objectPosition: "center 25%" }}
             sizes="320px"
           />
         </div>
-        <div style={{ height: 3, background: "linear-gradient(to right, #d80027, #012d74)" }} />
+        <div style={{ height: 3, background: "linear-gradient(to right, #ffffff, #051937)" }} />
         <div className="px-5 py-4" style={{ background: "#051937" }}>
           <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
             CHCEM ZAČAŤ HRAŤ
@@ -43,10 +43,11 @@ export function RychleOdkazy() {
             alt="Oficiálny eshop"
             fill
             className="object-cover"
+            style={{ objectPosition: "center 30%" }}
             sizes="320px"
           />
         </div>
-        <div style={{ height: 3, background: "linear-gradient(to right, #012d74, #d80027)" }} />
+        <div style={{ height: 3, background: "linear-gradient(to right, #ffffff, #d80027)" }} />
         <div className="px-5 py-4" style={{ background: "#d80027" }}>
           <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
             OFICIÁLNY E-SHOP
