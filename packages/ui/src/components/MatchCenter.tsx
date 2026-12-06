@@ -374,7 +374,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
   return (
     <div className={cn("notranslate", className)}>
       {/* Controls */}
-      <div className="flex flex-col items-center gap-3 mb-6">
+      <div className="flex flex-col gap-3 mb-6">
         {/* All controls in one row */}
         <div className="flex items-center gap-3 flex-wrap justify-center">
           {([
