@@ -245,33 +245,20 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
         </div>
 
         {/* Desktop layout — single row */}
-        <div className="hidden sm:flex items-center gap-5">
-          <div className="shrink-0 w-[120px]">
-            <span className="font-bold text-[#051937] whitespace-nowrap block" style={{ fontSize: "13px" }}>{dateStr} · {time}</span>
-            {m.venue && <span className="font-semibold text-[#94a3b8] block" style={{ fontSize: "10px" }}>{m.venue}</span>}
+        <div className="hidden sm:flex items-center">
+          {/* Left info */}
+          <div className="shrink-0" style={{ width: "220px" }}>
+            <span className="font-bold text-[#051937] block" style={{ fontSize: "13px" }}>{dateStr} · {time}</span>
+            <span className="font-bold uppercase text-[#012d74] block mt-0.5" style={{ fontSize: "10px", letterSpacing: "0.08em" }}>
+              {(m.league || "Zápas").replace(/\s*\(.*miesto\)/, "").replace(/\s*\(finále\)/, "")}
+            </span>
           </div>
-          <div className="shrink-0" style={{ width: "180px" }}>
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold uppercase text-[#012d74] truncate" style={{ fontSize: "11px", letterSpacing: "0.08em" }}>
-                {(m.league || "Zápas").replace(/\s*\(.*miesto\)/, "").replace(/\s*\(finále\)/, "")}
-              </span>
-              {m.video_url && (
-                <span className="shrink-0" title="Video k dispozícii">
-                  <svg className="h-4 w-4 text-[#d80027]" fill="currentColor" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                </span>
-              )}
-            </div>
-            {(isFinal || isBronze) && (
-              <div className="flex items-center gap-0.5 mt-0.5">
-                <svg className="h-3 w-3" fill={isFinal ? "#d4a017" : "#b87333"} viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span className="font-bold uppercase" style={{ fontSize: "9px", color: isFinal ? "#d4a017" : "#b87333" }}>{isFinal ? "FINÁLE" : "O BRONZ"}</span>
-              </div>
-            )}
-          </div>
-          <div className="flex items-center gap-3 flex-1 min-w-0 justify-end">
+          {/* Home team */}
+          <div className="flex items-center gap-3 justify-end" style={{ width: "calc(50% - 150px)" }}>
             <span className={cn("font-bold truncate text-right", "text-[#051937]")} style={{ fontSize: "16px" }}>{m.home_short || m.home_team}</span>
             <TeamLogoFromDb logo={m.home_logo} name={m.home_team} size={42} />
           </div>
+          {/* Score/VS center */}
           <div className="shrink-0 flex items-center justify-center" style={{ width: "80px" }}>
             {finished ? (
               <div className="flex items-center gap-2">
@@ -281,17 +268,19 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <div style={{ width: "20px", height: "2px", background: "#051937", opacity: 1 }} />
+                <div style={{ width: "20px", height: "2px", background: "#051937" }} />
                 <span className="font-bold text-[#051937]" style={{ fontSize: "13px" }}>vs</span>
-                <div style={{ width: "20px", height: "2px", background: "#051937", opacity: 1 }} />
+                <div style={{ width: "20px", height: "2px", background: "#051937" }} />
               </div>
             )}
           </div>
-          <div className="flex items-center gap-3 flex-1 min-w-0">
+          {/* Away team */}
+          <div className="flex items-center gap-3" style={{ width: "calc(50% - 150px)" }}>
             <TeamLogoFromDb logo={m.away_logo} name={m.away_team} size={42} />
             <span className={cn("font-bold truncate", "text-[#051937]")} style={{ fontSize: "16px" }}>{m.away_short || m.away_team}</span>
           </div>
-          <div className="shrink-0 hidden lg:flex items-center gap-2 justify-end" style={{ width: "180px" }}>
+          {/* Right info */}
+          <div className="shrink-0 flex items-center gap-2 justify-end" style={{ width: "220px" }}>
             {m.venue && <span className="font-bold text-[#051937] truncate" style={{ fontSize: "12px" }}>{m.venue}</span>}
             <svg className="h-3 w-3 text-[#051937] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </div>
@@ -404,10 +393,15 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 style={{
                   fontSize: "12px", letterSpacing: "0.08em",
                   background: "#ffffff",
-                  border: active ? "2px solid #051937" : "1px solid rgba(1,45,116,0.08)",
+                  border: active ? "2px solid #012d74" : "1px solid rgba(1,45,116,0.08)",
                   borderRadius: "24px",
                 }}
               >
+                {active && (
+                  <svg className="h-3.5 w-3.5 text-[#012d74] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
                 <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.4 }}>
                   <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
                 </div>
