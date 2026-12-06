@@ -471,6 +471,8 @@ export default async function SzphHome() {
               className="hidden lg:flex pl-5 xl:pl-8 pt-1 self-end sticky bottom-[20px] flex-col gap-5"
               style={{ borderLeft: "1px solid rgba(1,45,116,0.08)" }}
             >
+              <RychleOdkazy />
+
               {/* Posledné zápasy — reálne dáta z DB */}
               <div className="pt-6">
                 <p className="font-garet font-bold italic text-[#051937] mb-2" style={{ fontSize: "20px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
@@ -546,7 +548,6 @@ export default async function SzphHome() {
 
               </div>
 
-              <RychleOdkazy />
 
             </div>
 
