@@ -24,13 +24,13 @@ export function RychleOdkazy() {
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
-            Začni hrať pozemný hokej!
+            CHCEM ZAČAŤ HRAŤ
           </h3>
           <span
             className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
             style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
           >
-            Začať hrať
+            ZAČAŤ HRAŤ
             <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </span>
         </div>
@@ -55,13 +55,13 @@ export function RychleOdkazy() {
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
-            Oficiálny e-shop
+            OFICIÁLNY E-SHOP
           </h3>
           <span
             className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
             style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
           >
-            Zobraziť eshop
+            ZOBRAZIŤ ESHOP
             <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </span>
         </div>
