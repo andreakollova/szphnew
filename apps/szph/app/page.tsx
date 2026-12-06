@@ -322,7 +322,7 @@ function NextMatchTicket({ matches }: { matches: any[] }) {
         href={`/zapasy/${m.id}`}
         className="flex items-center gap-3 px-4 py-3 bg-white"
         style={{
-          borderRadius: "14px",
+          borderRadius: "3px",
           boxShadow: "0 4px 20px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04)",
         }}
       >
@@ -693,7 +693,7 @@ export default async function SzphHome() {
         <Link
           href="/eshop"
           className="group block relative overflow-hidden active:opacity-90 transition-opacity max-w-[1920px] mx-auto"
-          style={{ borderRadius: "14px", height: "120px" }}
+          style={{ borderRadius: "3px", height: "120px" }}
         >
           <Image
             src="/images/eshop-banner.webp"
@@ -745,7 +745,7 @@ export default async function SzphHome() {
                 key={i}
                 href={p.href}
                 className="group flex flex-col overflow-hidden shrink-0 w-[140px] md:w-auto"
-                style={{ borderRadius: "10px", overflow: "hidden" }}
+                style={{ borderRadius: "3px", overflow: "hidden" }}
               >
                 {/* Thumbnail */}
                 <div
