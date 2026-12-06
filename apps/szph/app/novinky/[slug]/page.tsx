@@ -217,9 +217,9 @@ async function getRecentArticles() {
   return data ?? [];
 }
 
-async function getUpcomingMatches() {
+async function getRecentSvkMatches() {
   const sb = getSupabase();
-  const { data } = await sb.from("matches").select("*").eq("site", "szph").eq("status", "scheduled").order("date", { ascending: true }).limit(3);
+  const { data } = await sb.from("matches").select("*").eq("site", "szph").eq("status", "finished").or("home_short.eq.SVK,away_short.eq.SVK").order("date", { ascending: false }).limit(3);
   return data ?? [];
 }
 
@@ -396,10 +396,10 @@ function renderContent(content: string, galleries?: any[]) {
 export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
 
-  const [article, recentArticles, upcomingMatches] = await Promise.all([
+  const [article, recentArticles, svkMatches] = await Promise.all([
     getArticle(slug),
     getRecentArticles(),
-    getUpcomingMatches(),
+    getRecentSvkMatches(),
   ]);
 
   if (!article) notFound();
@@ -544,28 +544,49 @@ export default async function ArticleDetailPage({ params }: Props) {
               <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>Dresy, merch a vybavenie</p>
             </Link>
 
-            {/* Najbližšie zápasy */}
-            {upcomingMatches.length > 0 && (
+            {/* Posledné zápasy SVK */}
+            {svkMatches.length > 0 && (
               <div className="mb-4">
                 <p className="font-garet font-bold italic text-[#051937] mb-2 uppercase" style={{ fontSize: "13px", letterSpacing: "0.04em" }}>
-                  Najbližšie zápasy
+                  Posledné zápasy SVK
                 </p>
                 <div className="flex flex-col gap-1.5">
-                  {upcomingMatches.map((m: any) => {
+                  {svkMatches.map((m: any) => {
                     const d = new Date(m.date);
-                    const dateStr = `${d.getDate()}. ${d.getMonth() + 1}.`;
-                    const time = m.match_time || d.toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" });
                     return (
-                      <Link key={m.id} href={`/zapasy/${m.id}`} className="flex items-center gap-2 py-2 px-3" style={{ background: "#f9fafb", borderRadius: "3px" }}>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-bold text-[#051937] truncate" style={{ fontSize: "11px" }}>{m.home_short || m.home_team} vs {m.away_short || m.away_team}</p>
-                          <p className="text-[#051937] font-semibold" style={{ fontSize: "9px" }}>{dateStr} · {time}</p>
+                      <Link key={m.id} href={`/zapasy/${m.id}`} className="block bg-white" style={{ padding: "8px 12px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
+                        <div className="flex flex-col items-center mb-1">
+                          <span className="font-bold uppercase text-[#051937] text-center" style={{ fontSize: "7px", letterSpacing: "0.08em" }}>
+                            {m.league?.split(" ").slice(0,4).join(" ") || "Zápas"}
+                          </span>
                         </div>
-                        <svg className="h-3 w-3 text-[#051937] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+                        <div className="flex items-center gap-2">
+                          <div className="flex flex-col items-center flex-1 min-w-0">
+                            {m.home_logo?.startsWith("flag:") ? (
+                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 28, height: 18 }}>
+                                <img src={`https://flagcdn.com/w80/${m.home_logo.replace("flag:","")}.png`} alt="" width={28} height={18} style={{ width: 28, height: 18, objectFit: "cover" }} />
+                              </div>
+                            ) : null}
+                            <span className="font-bold text-[#051937] mt-0.5" style={{ fontSize: "9px" }}>{m.home_short}</span>
+                          </div>
+                          <span style={{ fontSize: "14px", fontWeight: 800, color: "#051937" }}>{m.home_score}-{m.away_score}</span>
+                          <div className="flex flex-col items-center flex-1 min-w-0">
+                            {m.away_logo?.startsWith("flag:") ? (
+                              <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 28, height: 18 }}>
+                                <img src={`https://flagcdn.com/w80/${m.away_logo.replace("flag:","")}.png`} alt="" width={28} height={18} style={{ width: 28, height: 18, objectFit: "cover" }} />
+                              </div>
+                            ) : null}
+                            <span className="font-bold text-[#051937] mt-0.5" style={{ fontSize: "9px" }}>{m.away_short}</span>
+                          </div>
+                        </div>
                       </Link>
                     );
                   })}
                 </div>
+                <Link href="/zapasy" className="flex items-center justify-center gap-1 mt-2 font-bold text-[#051937]" style={{ fontSize: "10px" }}>
+                  ZÁPASOVÉ CENTRUM
+                  <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </Link>
               </div>
             )}
 
