@@ -7,63 +7,53 @@ export function RychleOdkazy() {
       {/* Začni hrať */}
       <Link
         href="/zacni-hrat"
-        className="block relative overflow-hidden"
-        style={{ borderRadius: "3px", height: "180px" }}
+        className="block overflow-hidden"
+        style={{ borderRadius: "3px" }}
       >
-        <Image
-          src="/images/mega-reprezentacia.webp"
-          alt="Začni hrať"
-          fill
-          className="object-cover"
-          style={{ objectPosition: "center 15%" }}
-          sizes="320px"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(5,25,55,0.98) 0%, rgba(5,25,55,0.8) 55%, rgba(5,25,55,0.5) 90%)" }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-5">
-          <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
+        <div className="relative" style={{ height: "120px" }}>
+          <Image
+            src="/images/mega-reprezentacia.webp"
+            alt="Začni hrať"
+            fill
+            className="object-cover"
+            style={{ objectPosition: "center 15%" }}
+            sizes="320px"
+          />
+        </div>
+        <div style={{ height: 3, background: "linear-gradient(to right, #d80027, #012d74)" }} />
+        <div className="px-5 py-4" style={{ background: "#051937" }}>
+          <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
             CHCEM ZAČAŤ HRAŤ
           </h3>
-          <span
-            className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
-            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
-          >
-            ZAČAŤ HRAŤ
-            <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-          </span>
+          <p className="text-white/60 mt-1 font-semibold" style={{ fontSize: "10px" }}>
+            Nájdi klub a pridaj sa k tímu
+          </p>
         </div>
       </Link>
 
       {/* Eshop */}
       <Link
         href="/eshop"
-        className="block relative overflow-hidden"
-        style={{ borderRadius: "3px", height: "180px" }}
+        className="block overflow-hidden"
+        style={{ borderRadius: "3px" }}
       >
-        <Image
-          src="/images/eshop-banner.webp"
-          alt="Oficiálny eshop"
-          fill
-          className="object-cover"
-          sizes="320px"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(5,25,55,0.98) 0%, rgba(5,25,55,0.8) 55%, rgba(5,25,55,0.5) 90%)" }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-5">
-          <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
+        <div className="relative" style={{ height: "120px" }}>
+          <Image
+            src="/images/eshop-banner.webp"
+            alt="Oficiálny eshop"
+            fill
+            className="object-cover"
+            sizes="320px"
+          />
+        </div>
+        <div style={{ height: 3, background: "linear-gradient(to right, #012d74, #d80027)" }} />
+        <div className="px-5 py-4" style={{ background: "#d80027" }}>
+          <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
             OFICIÁLNY E-SHOP
           </h3>
-          <span
-            className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
-            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
-          >
-            ZOBRAZIŤ ESHOP
-            <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-          </span>
+          <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>
+            Dresy, merch a vybavenie
+          </p>
         </div>
       </Link>
     </div>
