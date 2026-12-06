@@ -295,7 +295,7 @@ function NextMatchTicket({ matches }: { matches: any[] }) {
     if (logo?.startsWith("flag:")) {
       const code = logo.replace("flag:", "");
       return (
-        <div className="shrink-0 overflow-hidden rounded-sm" style={{ width: 36, height: 36 }}>
+        <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 36, height: 36 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`https://flagcdn.com/w80/${code}.png`} alt={name} width={36} height={36} style={{ width: 36, height: 36, objectFit: "cover" }} />
         </div>
@@ -508,7 +508,7 @@ export default async function SzphHome() {
                           <div className="flex items-center gap-2">
                             <div className="flex flex-col items-center flex-1 min-w-0">
                               {m.home_logo?.startsWith("flag:") ? (
-                                <div className="shrink-0 overflow-hidden rounded-sm" style={{ width: 36, height: 24 }}>
+                                <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 36, height: 24 }}>
                                   <img src={`https://flagcdn.com/w80/${m.home_logo.replace("flag:","")}.png`} alt="" width={36} height={24} style={{ width: 36, height: 24, objectFit: "cover" }} />
                                 </div>
                               ) : m.home_logo ? (
@@ -523,7 +523,7 @@ export default async function SzphHome() {
                             </div>
                             <div className="flex flex-col items-center flex-1 min-w-0">
                               {m.away_logo?.startsWith("flag:") ? (
-                                <div className="shrink-0 overflow-hidden rounded-sm" style={{ width: 36, height: 24 }}>
+                                <div className="shrink-0 overflow-hidden rounded-none" style={{ width: 36, height: 24 }}>
                                   <img src={`https://flagcdn.com/w80/${m.away_logo.replace("flag:","")}.png`} alt="" width={36} height={24} style={{ width: 36, height: 24, objectFit: "cover" }} />
                                 </div>
                               ) : m.away_logo ? (
