@@ -95,7 +95,7 @@ export default async function MatchDetailPage({ params }: Props) {
       {/* Hero */}
       <div className="py-8 sm:py-10 px-4 sm:px-6" style={{ background: "#ffffff", borderBottom: "1px solid rgba(1,45,116,0.06)" }}>
         <div className="max-w-[1100px] mx-auto">
-          <Link href="/zapasy" className="inline-flex items-center gap-2 font-bold text-[#94a3b8] hover:text-[#051937] transition-colors mb-6" style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          <Link href="/zapasy" className="inline-flex items-center gap-2 font-bold text-[#051937] transition-colors mb-6" style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
             <svg className="h-3 w-3 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
             <span className="notranslate" data-en="Match Center">Zápasové centrum</span>
           </Link>
@@ -113,7 +113,7 @@ export default async function MatchDetailPage({ params }: Props) {
             <div className="flex flex-col items-center gap-2 sm:gap-3 flex-1">
               <div className="hidden sm:block"><TeamLogo logo={m.home_logo} name={m.home_team || "Domáci"} size={72} /></div>
               <div className="sm:hidden"><TeamLogo logo={m.home_logo} name={m.home_team || "Domáci"} size={52} /></div>
-              <p className={`font-garet font-bold italic text-center leading-tight ${homeWin ? "text-[#16a34a]" : "text-[#051937]"}`} style={{ fontSize: "clamp(16px, 3vw, 22px)" }}>
+              <p className="font-garet font-bold italic text-center leading-tight text-[#051937]" style={{ fontSize: "clamp(16px, 3vw, 22px)" }}>
                 {m.home_team || m.home_short || "Domáci"}
               </p>
             </div>
@@ -122,9 +122,9 @@ export default async function MatchDetailPage({ params }: Props) {
             <div className="shrink-0 flex flex-col items-center">
               {finished ? (
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <span className="font-garet font-black italic leading-none" style={{ fontSize: "clamp(32px, 6vw, 52px)", color: homeWin ? "#16a34a" : "#051937" }}>{m.home_score ?? 0}</span>
-                  <span className="font-bold text-[#012d74]" style={{ fontSize: "clamp(14px, 2vw, 22px)" }}>:</span>
-                  <span className="font-garet font-black italic leading-none" style={{ fontSize: "clamp(32px, 6vw, 52px)", color: awayWin ? "#16a34a" : "#051937" }}>{m.away_score ?? 0}</span>
+                  <span className="font-garet font-black italic leading-none text-[#051937]" style={{ fontSize: "clamp(32px, 6vw, 52px)" }}>{m.home_score ?? 0}</span>
+                  <span className="font-bold text-[#051937]" style={{ fontSize: "clamp(14px, 2vw, 22px)" }}>:</span>
+                  <span className="font-garet font-black italic leading-none text-[#051937]" style={{ fontSize: "clamp(32px, 6vw, 52px)" }}>{m.away_score ?? 0}</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
