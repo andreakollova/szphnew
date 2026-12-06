@@ -50,7 +50,7 @@ export function RychleOdkazy() {
         style={{ borderRadius: "3px", height: "140px" }}
       >
         <Image
-          src="/images/hockey-field-bg.webp"
+          src="/images/mega-reprezentacia.webp"
           alt="Staň sa súčasťou hry"
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
