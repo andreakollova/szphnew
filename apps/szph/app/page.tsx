@@ -560,7 +560,7 @@ export default async function SzphHome() {
       {/* ═══════════════════════════════════════════════════════
           ZAPASOVE CENTRUM
           ═══════════════════════════════════════════════════ */}
-      <section style={{ background: "#ffffff" }} className="relative pt-3 pb-6 md:py-14">
+      <section style={{ background: "#ffffff" }} className="relative pt-3 pb-6 md:pt-6 md:pb-14">
         <div className="relative px-6 lg:px-10 xl:px-16 max-w-[1920px] mx-auto">
           <div className="mb-3 md:mb-4">
             <h2

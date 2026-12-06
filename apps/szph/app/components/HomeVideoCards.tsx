@@ -36,7 +36,7 @@ export function HomeShortCard({ id, title }: { id: string; title: string }) {
             src={`https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
             alt={title}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+            className="object-cover transition-transform duration-500 "
             sizes="150px"
             unoptimized
           />
@@ -79,7 +79,7 @@ export function HomePodcastVideo({ id, url }: { id: string; url: string }) {
           alt="SZPH Podcast"
           width={686}
           height={386}
-          className="w-full h-auto transition-transform duration-700 group-hover:scale-[1.04]"
+          className="w-full h-auto transition-transform duration-700 "
           sizes="(max-width: 768px) 100vw, 55vw"
         />
         <div
@@ -88,7 +88,7 @@ export function HomePodcastVideo({ id, url }: { id: string; url: string }) {
         />
         <div className="absolute inset-0 flex items-center justify-center">
           <div
-            className="flex items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110"
+            className="flex items-center justify-center rounded-full transition-all duration-300 "
             style={{ width: "64px", height: "64px", background: "#d80027", boxShadow: "0 0 0 12px rgba(216,0,39,0.2)" }}
           >
             <svg className="h-6 w-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">

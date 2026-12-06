@@ -68,7 +68,7 @@ export function YouTubeInline({
             src={`https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
             alt={title}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 "
             sizes={thumbnailSize}
             unoptimized
           />
