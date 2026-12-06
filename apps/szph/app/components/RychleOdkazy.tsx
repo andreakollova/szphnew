@@ -15,7 +15,7 @@ export function RychleOdkazy() {
           alt="Začni hrať"
           fill
           className="object-cover"
-          style={{ objectPosition: "center 35%" }}
+          style={{ objectPosition: "center 15%" }}
           sizes="320px"
         />
         <div
