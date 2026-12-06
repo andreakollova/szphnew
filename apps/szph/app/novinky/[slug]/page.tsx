@@ -401,7 +401,7 @@ export default async function ArticleDetailPage({ params }: Props) {
   const recentMatches: any[] = [];
 
   return (
-    <article className="pb-20 overflow-x-hidden" style={{ background: "#f8f9fa" }}>
+    <article className="pb-20 overflow-x-hidden" style={{ background: "#ffffff" }}>
       <div className="px-4 sm:px-6 lg:px-10 xl:px-16 max-w-[1920px] mx-auto pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-0 items-start">
 
@@ -424,8 +424,8 @@ export default async function ArticleDetailPage({ params }: Props) {
               </h1>
               <div className="flex items-center gap-4 mt-1">
                 {article.published_at && (
-                  <span className="font-bold uppercase text-[#94a3b8]" style={{ fontSize: "10px", letterSpacing: "0.1em" }}>
-                    {formatDate(article.published_at)}
+                  <span className="font-bold text-[#051937]" style={{ fontSize: "11px" }}>
+                    Dátum: {formatDate(article.published_at)}
                   </span>
                 )}
               </div>
@@ -527,69 +527,14 @@ export default async function ArticleDetailPage({ params }: Props) {
           {/* ── Sidebar ── */}
           <aside className="hidden lg:block self-start sticky top-[120px]">
             {/* Hockey banner */}
-            <Link
-              href="/zacni-hrat"
-              className="group block relative overflow-hidden mb-4"
-              style={{ borderRadius: "3px", height: "140px" }}
-            >
-              <Image
-                src="/images/hockey-field-bg.webp"
-                alt="Staň sa súčasťou hry"
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="320px"
-              />
-              <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(135deg, rgba(1,26,74,0.7) 0%, rgba(1,45,116,0.45) 100%)" }}
-              />
-              <div className="absolute inset-0 flex flex-col justify-center px-5">
-                <p className="font-garet font-bold text-white leading-tight" style={{ fontSize: "15px" }}>
-                  Začni s pozemným hokejom!
-                </p>
-                <p className="text-white mt-1" style={{ fontSize: "11px" }}>
-                  Nájdi svoj tím a pridaj sa.
-                </p>
-                <div
-                  className="mt-3 inline-flex items-center justify-center self-start px-4 py-2 font-bold text-[#051937]"
-                  style={{ fontSize: "10px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
-                >
-                  Začať hrať
-                </div>
-              </div>
+            <Link href="/zacni-hrat" className="block px-5 py-4 mb-3" style={{ borderRadius: "3px", background: "#051937" }}>
+              <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>CHCEM ZAČAŤ HRAŤ</h3>
+              <p className="text-white/60 mt-1 font-semibold" style={{ fontSize: "10px" }}>Nájdi klub a pridaj sa k tímu</p>
             </Link>
 
-            {/* Eshop banner */}
-            <Link
-              href="/eshop"
-              className="group block relative overflow-hidden mb-4"
-              style={{ borderRadius: "3px", height: "140px" }}
-            >
-              <Image
-                src="/images/eshop-banner.webp"
-                alt="Oficiálny eshop"
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="320px"
-              />
-              <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(to right, rgba(216,0,39,0.85) 0%, rgba(216,0,39,0.4) 50%, transparent 100%)" }}
-              />
-              <div className="absolute inset-0 flex flex-col justify-center px-5">
-                <p className="font-garet font-bold text-white leading-tight" style={{ fontSize: "15px" }}>
-                  Oficiálny eshop
-                </p>
-                <p className="text-white mt-1" style={{ fontSize: "11px" }}>
-                  Dresy, merch a vybavenie.
-                </p>
-                <div
-                  className="mt-2.5 inline-flex items-center justify-center self-start px-4 py-2 font-bold text-[#051937]"
-                  style={{ fontSize: "10px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
-                >
-                  Zobraziť eshop
-                </div>
-              </div>
+            <Link href="/eshop" className="block px-5 py-4 mb-4" style={{ borderRadius: "3px", background: "#d80027" }}>
+              <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>OFICIÁLNY E-SHOP</h3>
+              <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>Dresy, merch a vybavenie</p>
             </Link>
 
             <div className="flex flex-col gap-0" style={{ background: "#fff", borderRadius: "8px", overflow: "hidden", boxShadow: "0 1px 3px rgba(1,45,116,0.06)" }}>
