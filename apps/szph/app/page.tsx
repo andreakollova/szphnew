@@ -534,15 +534,15 @@ export default async function SzphHome() {
                               <span className="font-bold text-[#051937] mt-1" style={{ fontSize: "11px" }}>{m.away_short}</span>
                             </div>
                           </div>
-                          <p className="text-center mt-2 font-bold text-[#012d74] group-hover:text-[#051937] transition-colors" style={{ fontSize: "9px", letterSpacing: "0.08em" }}>
+                          <p className="text-center mt-2 font-bold text-[#051937] underline underline-offset-2" style={{ fontSize: "9px", letterSpacing: "0.08em" }}>
                             DETAIL ZÁPASU
                           </p>
                         </Link>
                       );
                     })}
                 </div>
-                <Link href="/zapasy" className="flex items-center justify-center gap-1.5 mt-3 font-bold text-[#051937] hover:text-[#012d74] transition-colors" style={{ fontSize: "11px" }}>
-                  ZOBRAZIŤ VŠETKO
+                <Link href="/zapasy" className="flex items-center justify-center gap-1 mt-4 font-bold text-[#051937]" style={{ fontSize: "11px" }}>
+                  ZÁPASOVÉ CENTRUM
                   <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                 </Link>
 
