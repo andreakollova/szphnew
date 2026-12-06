@@ -201,7 +201,7 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
         initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, delay: index * 0.03 }}
-        className="bg-white px-3 sm:px-5 py-3 hover:bg-[#f8fafd] transition-colors cursor-pointer"
+        className="bg-white px-3 sm:px-5 py-3 cursor-pointer"
       >
         {/* Mobile layout — stacked */}
         <div className="sm:hidden">

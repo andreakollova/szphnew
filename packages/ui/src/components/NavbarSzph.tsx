@@ -611,7 +611,7 @@ export function NavbarSzph({ announcement }: NavbarSzphProps) {
           "top-[36px]"
         )}
         style={{
-          background: "rgba(255,255,255,0.97)",
+          background: "#ffffff",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           boxShadow: "0 2px 16px rgba(0,0,0,0.08)",
