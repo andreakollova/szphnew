@@ -199,7 +199,7 @@ function ArticleCard({ article }: { article: any }) {
           {article.title}
         </h3>
         <div className="flex items-center justify-between mt-auto pt-3">
-          <span className={`inline-flex items-center gap-1.5 font-extrabold uppercase px-2 py-0.5 ${article.category === "svet" ? "text-[#051937] bg-[#f1f5f9]" : "text-white bg-[#d80027]"}`} style={{ fontSize: "8px", letterSpacing: "0.1em", borderRadius: "2px" }}>
+          <span className={`inline-flex items-center gap-1.5 font-extrabold uppercase px-2 py-0.5 ${article.category === "svet" ? "text-[#051937] bg-[#f1f5f9]" : "text-white bg-[#051937]"}`} style={{ fontSize: "8px", letterSpacing: "0.1em", borderRadius: "2px" }}>
             {article.category}
             {flagCode && <img src={`https://flagcdn.com/w40/${flagCode}.png`} alt="" width={14} height={10} style={{ width: 14, height: 10, objectFit: "cover", borderRadius: 1 }} />}
           </span>
@@ -492,7 +492,7 @@ export default async function SzphHome() {
                       const win = svkScore > oppScore;
                       const draw = svkScore === oppScore;
                       return (
-                        <Link key={m.id || i} href={`/zapasy/${m.id}`} className="block bg-white" style={{ padding: "10px 16px 14px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
+                        <Link key={m.id || i} href={`/zapasy/${m.id}`} className="group block bg-white cursor-pointer" style={{ padding: "10px 16px 14px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
                           {/* Logo + tournament */}
                           <div className="flex flex-col items-center mb-1">
                             <img src="/images/logo-eurohockey.png" alt="" style={{ width: 24, height: 24, objectFit: "contain", marginBottom: 2 }} />
@@ -534,6 +534,9 @@ export default async function SzphHome() {
                               <span className="font-bold text-[#051937] mt-1" style={{ fontSize: "11px" }}>{m.away_short}</span>
                             </div>
                           </div>
+                          <p className="text-center mt-2 font-bold text-[#012d74] group-hover:text-[#051937] transition-colors" style={{ fontSize: "9px", letterSpacing: "0.08em" }}>
+                            DETAIL ZÁPASU
+                          </p>
                         </Link>
                       );
                     })}
@@ -609,11 +612,11 @@ export default async function SzphHome() {
                 Rozhovor o infraštruktúre a výstavbe<br />nového štadióna
               </h3>
               <p className="mb-1">
-                <span className="inline-block font-bold uppercase text-white px-2 py-0.5" style={{ fontSize: "9px", letterSpacing: "0.08em", background: "#012d74", borderRadius: "2px" }}>
+                <span className="inline-block font-bold uppercase text-white px-2.5 py-1" style={{ fontSize: "11px", letterSpacing: "0.08em", background: "#012d74", borderRadius: "2px" }}>
                   Richard Garaj / Matej Boho
                 </span>
               </p>
-              <p className="text-white mt-3 mb-4" style={{ fontSize: "14px", fontWeight: 500 }}>
+              <p className="text-white mt-3 mb-4" style={{ fontSize: "15px", fontWeight: 500 }}>
                 Rozhovory s hráčmi, trénermi a funkcionármi slovenského pozemného hokeja.
               </p>
 
@@ -753,8 +756,6 @@ export default async function SzphHome() {
                     <Image src={p.logo} alt={p.name} fill className="object-contain" sizes="200px" />
                   </div>
                   {/* Hover overlay */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: "rgba(255,255,255,0.06)" }} />
                 </div>
                 {/* Tag */}
                 <div className="px-3 py-2.5 flex items-center gap-2" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
