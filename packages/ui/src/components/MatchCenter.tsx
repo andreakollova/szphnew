@@ -374,9 +374,8 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
   return (
     <div className={cn("notranslate", className)}>
       {/* Controls */}
-      <div className="flex flex-col gap-3 mb-6">
-        {/* All controls in one row */}
-        <div className="flex items-center gap-2 flex-wrap">
+      <div className="mb-6">
+        <div className="flex items-center gap-0 flex-wrap" style={{ borderBottom: "1px solid rgba(1,45,116,0.08)" }}>
           {([
             { key: "liga", label: "Liga", logo: "/images/logo-liga.webp" },
             { key: "reprezentacia", label: "Reprezentácia", logo: "/images/logo-reprezentacia.webp", logoInactive: "/images/logo-reprezentacia-color.webp" },
@@ -402,7 +401,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
             );
           })}
           {/* Separator */}
-          <div className="hidden sm:block shrink-0" style={{ width: 1, height: 24, background: "rgba(1,45,116,0.12)" }} />
+          <div className="hidden sm:block shrink-0 mx-2" style={{ width: 1, height: 20, background: "rgba(1,45,116,0.12)" }} />
           <div className="flex items-center shrink-0 gap-0">
             {([{ key: "upcoming", label: "Program" }, { key: "past", label: "Výsledky" }] as const).map((tab) => (
               <button
@@ -415,7 +414,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 style={{
                   fontSize: "12px",
                   letterSpacing: "0.08em",
-                  borderBottom: activeTab === tab.key ? "3px solid #012d74" : "3px solid transparent",
+                  borderBottom: activeTab === tab.key ? "3px solid #051937" : "3px solid transparent",
                 }}
               >
                 {tab.label}

@@ -70,14 +70,14 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
       {/* Teams */}
       <div className="flex items-center justify-center gap-4" style={{ padding: "clamp(18px, 1.5vw, 28px) clamp(20px, 1.6vw, 32px)" }}>
         <div className="flex flex-col items-center flex-1">
-          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "2px solid rgba(255,255,255,0.15)" }}>
+          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "none" }}>
             {homeLogo && <img src={homeLogo} alt="" className="w-full h-full object-cover" />}
           </div>
           <p className="font-garet font-bold text-white text-center mt-2" style={{ fontSize: "clamp(12px, 1vw, 18px)" }}>{clean(nextMatch.home_short || nextMatch.home_team)}</p>
         </div>
         <span className="font-garet font-bold italic text-white shrink-0" style={{ fontSize: "clamp(12px, 1vw, 16px)" }}>VS</span>
         <div className="flex flex-col items-center flex-1">
-          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "2px solid rgba(255,255,255,0.15)" }}>
+          <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "none" }}>
             {awayLogo && <img src={awayLogo} alt="" className="w-full h-full object-cover" />}
           </div>
           <p className="font-garet font-bold text-white text-center mt-2" style={{ fontSize: "clamp(12px, 1vw, 18px)" }}>{clean(nextMatch.away_short || nextMatch.away_team)}</p>
