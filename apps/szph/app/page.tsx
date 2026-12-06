@@ -758,8 +758,9 @@ export default async function SzphHome() {
                   {/* Hover overlay */}
                 </div>
                 {/* Tag */}
-                <div className="px-3 py-2.5 flex items-center gap-2" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-                  <span className="font-bold text-[#051937]" style={{ fontSize: "13px" }}>{p.name}</span>
+                <div className="px-3 py-2.5 flex items-center justify-between" style={{ borderTop: "1px solid rgba(1,45,116,0.06)" }}>
+                  <span className="font-bold text-[#051937]" style={{ fontSize: "12px" }}>{p.name}</span>
+                  <span className="font-bold text-[#012d74]" style={{ fontSize: "9px" }}>ZOBRAZIŤ</span>
                 </div>
               </Link>
             ))}

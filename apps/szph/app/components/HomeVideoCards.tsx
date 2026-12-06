@@ -11,11 +11,11 @@ interface VideoItem {
 
 export function HomeStreamCard({ video }: { video: VideoItem }) {
   return (
-    <div className="group relative overflow-hidden shrink-0 w-[280px] md:w-[340px]" style={{ borderRadius: "8px" }}>
+    <div className="group relative overflow-hidden shrink-0 w-[280px] md:w-[340px]" style={{ borderRadius: "3px" }}>
       <YouTubeInline
         url={video.url}
         title={video.title}
-        style={{ borderRadius: "8px" }}
+        style={{ borderRadius: "3px" }}
       />
     </div>
   );
@@ -23,13 +23,13 @@ export function HomeStreamCard({ video }: { video: VideoItem }) {
 
 export function HomeShortCard({ id, title }: { id: string; title: string }) {
   return (
-    <div className="relative overflow-hidden shrink-0" style={{ width: "150px", borderRadius: "8px" }}>
+    <div className="relative overflow-hidden shrink-0" style={{ width: "150px", borderRadius: "3px" }}>
       <YouTubeInline
         url={`https://www.youtube.com/shorts/${id}`}
         title={title}
         aspect="short"
         thumbnailSize="150px"
-        style={{ borderRadius: "8px" }}
+        style={{ borderRadius: "3px" }}
       >
         <div className="relative overflow-hidden" style={{ aspectRatio: "9/16" }}>
           <Image
