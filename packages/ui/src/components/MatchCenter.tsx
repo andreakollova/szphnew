@@ -399,17 +399,17 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 onClick={() => toggleSection(tab.key)}
                 className={cn(
                   "flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 font-bold uppercase transition-all",
-                  active ? "text-white" : "text-[#64748b] hover:text-[#051937]"
+                  active ? "text-[#051937]" : "text-[#94a3b8]"
                 )}
                 style={{
                   fontSize: "12px", letterSpacing: "0.08em",
-                  background: active ? "#012d74" : "transparent",
-                  border: active ? "1px solid #012d74" : "1px solid rgba(1,45,116,0.12)",
+                  background: "#ffffff",
+                  border: active ? "2px solid #051937" : "1px solid rgba(1,45,116,0.08)",
                   borderRadius: "24px",
                 }}
               >
-                <div className="relative shrink-0" style={{ width: 22, height: 22 }}>
-                  <Image src={active ? tab.logo : (tab.logoInactive || tab.logo)} alt="" fill className="object-contain" sizes="22px" style={active ? { filter: "brightness(0) invert(1)" } : undefined} />
+                <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.4 }}>
+                  <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
                 </div>
                 {tab.label}
               </button>
