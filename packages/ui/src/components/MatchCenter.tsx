@@ -391,8 +391,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 )}
                 style={{
                   fontSize: "11px", letterSpacing: "0.08em",
-                  background: "#ffffff",
-                  border: active ? "1.5px solid #051937" : "1px solid rgba(1,45,116,0.1)",
+                  background: active ? "#f0f2f5" : "transparent",
                   borderRadius: "24px",
                 }}
               >
