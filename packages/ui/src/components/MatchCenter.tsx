@@ -376,7 +376,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
       {/* Controls */}
       <div className="flex flex-col gap-3 mb-6">
         {/* All controls in one row */}
-        <div className="flex items-center gap-3 flex-wrap justify-center">
+        <div className="flex items-center gap-2 flex-wrap">
           {([
             { key: "liga", label: "Liga", logo: "/images/logo-liga.webp" },
             { key: "reprezentacia", label: "Reprezentácia", logo: "/images/logo-reprezentacia.webp", logoInactive: "/images/logo-reprezentacia-color.webp" },
@@ -387,22 +387,19 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 key={tab.key}
                 onClick={() => toggleSection(tab.key)}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-5 sm:px-6 pt-3 pb-2 font-bold uppercase transition-all",
+                  "flex items-center gap-2.5 px-5 sm:px-6 py-2.5 font-bold uppercase transition-all",
                   active ? "text-[#051937]" : "text-[#94a3b8]"
                 )}
                 style={{
                   fontSize: "12px", letterSpacing: "0.08em",
-                  background: "transparent",
-                  border: "none",
+                  background: active ? "rgba(1,45,116,0.06)" : "transparent",
+                  borderRadius: "3px",
                 }}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.35 }}>
-                    <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
-                  </div>
-                  {tab.label}
+                <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.35 }}>
+                  <Image src={tab.logoInactive || tab.logo} alt="" fill className="object-contain" sizes="22px" />
                 </div>
-                <div style={{ width: active ? 24 : 0, height: 3, background: "#012d74", borderRadius: 2, transition: "width 0.2s" }} />
+                {tab.label}
               </button>
             );
           })}
