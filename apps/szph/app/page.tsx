@@ -175,7 +175,7 @@ const SOURCE_FLAGS: Record<string, string> = {
 function ArticleCard({ article }: { article: any }) {
   const flagCode = article.source ? SOURCE_FLAGS[article.source] : null;
   return (
-    <Link href={`/novinky/${article.slug}`} className="group flex flex-col overflow-hidden shrink-0 h-full" style={{ borderRadius: "3px", background: "#f9fafb" }}>
+    <Link href={`/novinky/${article.slug}`} className="group flex flex-col overflow-hidden shrink-0 h-full" style={{ borderRadius: "3px", background: "#ffffff", border: "1px solid rgba(1,45,116,0.06)" }}>
       {/* Photo — full, no gradient */}
       <div className="relative overflow-hidden shrink-0" style={{ height: "220px" }}>
         {article.cover_image_url ? (
