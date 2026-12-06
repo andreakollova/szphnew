@@ -20,7 +20,7 @@ export function RychleOdkazy() {
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.7) 55%, rgba(1,45,116,0.35) 90%)" }}
+          style={{ background: "linear-gradient(to top, rgba(5,25,55,0.98) 0%, rgba(5,25,55,0.8) 55%, rgba(5,25,55,0.5) 90%)" }}
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
@@ -51,7 +51,7 @@ export function RychleOdkazy() {
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.7) 55%, rgba(1,45,116,0.35) 90%)" }}
+          style={{ background: "linear-gradient(to top, rgba(5,25,55,0.98) 0%, rgba(5,25,55,0.8) 55%, rgba(5,25,55,0.5) 90%)" }}
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
