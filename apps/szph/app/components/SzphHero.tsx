@@ -102,8 +102,11 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
             <p className="text-[#64748b] font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
           )}
         </div>
-        <div style={{ width: "clamp(36px, 2.8vw, 50px)", height: "clamp(36px, 2.8vw, 50px)", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px", padding: "2px" }}>
-          <img src={qrUrl} alt="QR" className="w-full h-full object-contain" />
+        <div className="flex items-center gap-2">
+          <div className="transition-all duration-300 hover:scale-[2] relative" style={{ width: "clamp(36px, 2.8vw, 50px)", height: "clamp(36px, 2.8vw, 50px)", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px", padding: "2px", transformOrigin: "bottom right" }}>
+            <img src={qrUrl} alt="QR" className="w-full h-full object-contain" />
+          </div>
+          <svg className="h-3 w-3 text-[#051937] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
         </div>
       </div>
     </Link>
