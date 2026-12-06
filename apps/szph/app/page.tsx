@@ -562,7 +562,7 @@ export default async function SzphHome() {
           ═══════════════════════════════════════════════════ */}
       <section style={{ background: "#ffffff" }} className="relative pt-3 pb-6 md:py-14">
         <div className="relative px-6 lg:px-10 xl:px-16 max-w-[1920px] mx-auto">
-          <div className="mb-5 md:mb-7">
+          <div className="mb-3 md:mb-4">
             <h2
               className="font-garet font-bold italic text-[#051937]"
               style={{ fontSize: "clamp(1.1rem, 4vw, 2rem)", textTransform: "uppercase" }}
