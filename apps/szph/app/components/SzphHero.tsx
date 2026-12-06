@@ -63,7 +63,7 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
         ].map((u, i) => (
           <div key={i} className="flex flex-col items-center flex-1 py-3" style={{ borderRight: i < 2 ? "1px solid rgba(255,255,255,0.1)" : undefined }}>
             <span className="font-garet font-bold italic text-white" style={{ fontSize: "clamp(22px, 1.8vw, 36px)", lineHeight: 1 }}>{String(u.val).padStart(2, "0")}</span>
-            <span className="font-bold text-white/50 uppercase mt-0.5" style={{ fontSize: "clamp(7px, 0.5vw, 9px)", letterSpacing: "0.1em" }}>{u.label}</span>
+            <span className="font-bold text-white uppercase mt-0.5" style={{ fontSize: "clamp(7px, 0.5vw, 9px)", letterSpacing: "0.1em" }}>{u.label}</span>
           </div>
         ))}
       </div>
@@ -76,7 +76,7 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
           </div>
           <p className="font-garet font-bold text-white text-center mt-2" style={{ fontSize: "clamp(12px, 1vw, 18px)" }}>{clean(nextMatch.home_short || nextMatch.home_team)}</p>
         </div>
-        <span className="font-garet font-bold italic text-white/30 shrink-0" style={{ fontSize: "clamp(12px, 1vw, 16px)" }}>VS</span>
+        <span className="font-garet font-bold italic text-white shrink-0" style={{ fontSize: "clamp(12px, 1vw, 16px)" }}>VS</span>
         <div className="flex flex-col items-center flex-1">
           <div className="overflow-hidden rounded-full" style={{ width: "clamp(52px, 4vw, 76px)", height: "clamp(52px, 4vw, 76px)", border: "2px solid rgba(255,255,255,0.15)" }}>
             {awayLogo && <img src={awayLogo} alt="" className="w-full h-full object-cover" />}

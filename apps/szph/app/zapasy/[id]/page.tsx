@@ -93,8 +93,8 @@ export default async function MatchDetailPage({ params }: Props) {
   return (
     <article style={{ background: "#f8f9fa" }} className="pb-20 overflow-x-hidden">
       {/* Hero */}
-      <div className="py-8 sm:py-10 px-4 sm:px-6" style={{ background: "#ffffff", borderBottom: "1px solid rgba(1,45,116,0.06)" }}>
-        <div className="max-w-[1100px] mx-auto">
+      <div className="pt-4 sm:pt-6 pb-8 sm:pb-10 px-6 lg:px-10 xl:px-16" style={{ background: "#ffffff", borderBottom: "1px solid rgba(1,45,116,0.06)" }}>
+        <div className="max-w-[1920px] mx-auto">
           <Link href="/zapasy" className="inline-flex items-center gap-2 font-bold text-[#051937] transition-colors mb-6" style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
             <svg className="h-3 w-3 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
             <span className="notranslate" data-en="Match Center">Zápasové centrum</span>
@@ -144,19 +144,19 @@ export default async function MatchDetailPage({ params }: Props) {
             <div className="flex flex-col items-center gap-2 sm:gap-3 flex-1">
               <div className="hidden sm:block"><TeamLogo logo={m.away_logo} name={m.away_team || "Hostia"} size={72} /></div>
               <div className="sm:hidden"><TeamLogo logo={m.away_logo} name={m.away_team || "Hostia"} size={52} /></div>
-              <p className={`font-garet font-bold italic text-center leading-tight ${awayWin ? "text-[#16a34a]" : "text-[#051937]"}`} style={{ fontSize: "clamp(16px, 3vw, 22px)" }}>
+              <p className="font-garet font-bold italic text-center leading-tight text-[#051937]" style={{ fontSize: "clamp(16px, 3vw, 22px)" }}>
                 {m.away_team || m.away_short || "Hostia"}
               </p>
             </div>
           </div>
           {/* Dátum, čas, miesto */}
-          <div className="flex items-center justify-center gap-3 mt-6 text-[#012d74]" style={{ fontSize: "13px" }}>
-            <span className="font-semibold">{fullDate}</span>
-            <span className="text-[#012d74]/30">·</span>
+          <div className="flex items-center justify-center gap-3 mt-6 text-[#051937]" style={{ fontSize: "13px" }}>
+            <span className="font-bold">{fullDate}</span>
+            <span className="text-[#051937]/30">·</span>
             <span className="font-bold">{time}</span>
             {m.venue && <>
-              <span className="text-[#012d74]/30">·</span>
-              <span className="font-semibold flex items-center gap-1">
+              <span className="text-[#051937]/30">·</span>
+              <span className="font-bold flex items-center gap-1">
                 <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0115 0z" /></svg>
                 {m.venue}
               </span>

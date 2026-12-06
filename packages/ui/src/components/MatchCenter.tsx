@@ -211,7 +211,7 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
               <span className="font-bold text-[#051937] block" style={{ fontSize: "12px" }}>{dateStr} · {time}</span>
             </div>
             {m.league && (
-              <span className="font-bold uppercase text-[#012d74] text-right" style={{ fontSize: "8px", letterSpacing: "0.08em" }}>
+              <span className="font-bold uppercase text-[#051937] text-right" style={{ fontSize: "8px", letterSpacing: "0.08em" }}>
                 {(m.league || "").replace(/\s*\(.*miesto\)/, "").replace(/\s*\(finále\)/, "")}
               </span>
             )}
@@ -249,7 +249,7 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
           {/* Left info */}
           <div className="shrink-0" style={{ width: "220px" }}>
             <span className="font-bold text-[#051937] block" style={{ fontSize: "13px" }}>{dateStr} · {time}</span>
-            <span className="font-bold uppercase text-[#012d74] block mt-0.5" style={{ fontSize: "10px", letterSpacing: "0.08em" }}>
+            <span className="font-bold uppercase text-[#051937] block mt-0.5" style={{ fontSize: "10px", letterSpacing: "0.08em" }}>
               {(m.league || "Zápas").replace(/\s*\(.*miesto\)/, "").replace(/\s*\(finále\)/, "")}
             </span>
           </div>
@@ -415,7 +415,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 onClick={() => { setActiveTab(tab.key); setPage(0); }}
                 className={cn(
                   "px-4 sm:px-5 py-2.5 sm:py-3 font-bold uppercase transition-all",
-                  activeTab === tab.key ? "text-[#012d74]" : "text-[#94a3b8] hover:text-[#051937]"
+                  activeTab === tab.key ? "text-[#051937]" : "text-[#94a3b8] hover:text-[#051937]"
                 )}
                 style={{
                   fontSize: "12px",
