@@ -49,7 +49,7 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
         <p className="font-garet font-bold italic uppercase text-white" style={{ fontSize: "clamp(16px, 1.3vw, 24px)", letterSpacing: "0.04em" }}>
           Najbližší zápas
         </p>
-        <p className="font-bold uppercase text-white/50 mt-1" style={{ fontSize: "clamp(8px, 0.6vw, 11px)", letterSpacing: "0.1em" }}>
+        <p className="font-bold uppercase text-white mt-1" style={{ fontSize: "clamp(8px, 0.6vw, 11px)", letterSpacing: "0.1em" }}>
           {nextMatch.league || "Zápas"}
         </p>
       </div>
@@ -85,17 +85,24 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
         </div>
       </div>
 
-      {/* Footer — date + venue + QR */}
-      <div className="flex items-center gap-3" style={{ padding: "clamp(12px, 1vw, 18px) clamp(20px, 1.6vw, 32px)", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+      {/* Footer — white bg with league logo, date, venue, QR */}
+      <div className="flex items-center gap-3" style={{ padding: "clamp(14px, 1.2vw, 20px) clamp(20px, 1.6vw, 32px)", background: "#ffffff", borderRadius: "0 0 3px 3px" }}>
+        {(nextMatch.league || "").toLowerCase().includes("česká") ? (
+          <img src="/images/logo-ceska-liga.webp" alt="" style={{ width: "clamp(20px, 1.6vw, 28px)", height: "clamp(20px, 1.6vw, 28px)", objectFit: "contain" }} />
+        ) : (nextMatch.league || "").toLowerCase().includes("eurohockey") ? (
+          <img src="/images/logo-eurohockey.png" alt="" style={{ width: "clamp(20px, 1.6vw, 28px)", height: "clamp(20px, 1.6vw, 28px)", objectFit: "contain" }} />
+        ) : (
+          <img src="/images/logo-szph-icon.webp" alt="" style={{ width: "clamp(20px, 1.6vw, 28px)", height: "clamp(20px, 1.6vw, 28px)", objectFit: "contain" }} />
+        )}
         <div className="flex-1">
-          <p className="font-bold text-white" style={{ fontSize: "clamp(11px, 0.9vw, 15px)" }}>
+          <p className="font-bold text-[#051937]" style={{ fontSize: "clamp(11px, 0.9vw, 15px)" }}>
             {day}. {month} · {time}
           </p>
           {nextMatch.venue && (
-            <p className="text-white/40 font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
+            <p className="text-[#64748b] font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
           )}
         </div>
-        <div style={{ width: "clamp(36px, 2.8vw, 50px)", height: "clamp(36px, 2.8vw, 50px)", background: "#fff", borderRadius: "3px", padding: "2px" }}>
+        <div style={{ width: "clamp(36px, 2.8vw, 50px)", height: "clamp(36px, 2.8vw, 50px)", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px", padding: "2px" }}>
           <img src={qrUrl} alt="QR" className="w-full h-full object-contain" />
         </div>
       </div>
