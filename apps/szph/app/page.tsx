@@ -175,7 +175,7 @@ const SOURCE_FLAGS: Record<string, string> = {
 function ArticleCard({ article }: { article: any }) {
   const flagCode = article.source ? SOURCE_FLAGS[article.source] : null;
   return (
-    <Link href={`/novinky/${article.slug}`} className="group flex flex-col overflow-hidden shrink-0 h-full" style={{ borderRadius: "3px", background: "#f5f6f8" }}>
+    <Link href={`/novinky/${article.slug}`} className="group flex flex-col overflow-hidden shrink-0 h-full" style={{ borderRadius: "3px", background: "#f9fafb" }}>
       {/* Photo — full, no gradient */}
       <div className="relative overflow-hidden shrink-0" style={{ height: "220px" }}>
         {article.cover_image_url ? (
@@ -195,7 +195,7 @@ function ArticleCard({ article }: { article: any }) {
       <div className="shrink-0" style={{ height: 3, background: "linear-gradient(to right, #d80027, #ffffff)" }} />
       {/* Text area */}
       <div className="px-4 py-4 flex flex-col flex-1">
-        <h3 className="font-bold text-[#051937] leading-snug group-hover:text-[#012d74] transition-colors line-clamp-3" style={{ fontSize: "15px" }}>
+        <h3 className="font-bold text-[#051937] leading-snug group-hover:text-[#1a3a6b] transition-colors duration-300 line-clamp-3" style={{ fontSize: "15px" }}>
           {article.title}
         </h3>
         <div className="flex items-center justify-between mt-auto pt-3">
@@ -226,11 +226,11 @@ function CardSection({ title, href, articles, cols = 3 }: { title: string; href:
         </h2>
         <Link
           href={href}
-          className="flex items-center gap-1.5 font-garet font-bold text-[#051937] shrink-0"
-          style={{ fontSize: "clamp(11px, 2.5vw, 13px)" }}
+          className="flex items-center gap-1 font-garet font-bold text-[#051937] shrink-0"
+          style={{ fontSize: "clamp(9px, 2vw, 11px)" }}
         >
           ZOBRAZIŤ VŠETKY
-          <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </Link>
@@ -492,7 +492,7 @@ export default async function SzphHome() {
                       const win = svkScore > oppScore;
                       const draw = svkScore === oppScore;
                       return (
-                        <Link key={m.id || i} href={`/zapasy/${m.id}`} className="block bg-white hover:bg-[#f8f9fa] transition-colors" style={{ padding: "10px 16px 14px" }}>
+                        <Link key={m.id || i} href={`/zapasy/${m.id}`} className="block bg-white" style={{ padding: "10px 16px 14px", border: "1px solid rgba(1,45,116,0.06)", borderRadius: "3px" }}>
                           {/* Logo + tournament */}
                           <div className="flex flex-col items-center mb-1">
                             <img src="/images/logo-eurohockey.png" alt="" style={{ width: 24, height: 24, objectFit: "contain", marginBottom: 2 }} />
