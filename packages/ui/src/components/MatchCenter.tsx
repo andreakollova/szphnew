@@ -268,7 +268,7 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
               </div>
             )}
           </div>
-          <div className="flex items-center gap-3 min-w-0 justify-end" style={{ width: "200px" }}>
+          <div className="flex items-center gap-3 flex-1 min-w-0 justify-end">
             <span className={cn("font-bold truncate text-right", "text-[#051937]")} style={{ fontSize: "16px" }}>{m.home_short || m.home_team}</span>
             <TeamLogoFromDb logo={m.home_logo} name={m.home_team} size={42} />
           </div>
@@ -287,7 +287,7 @@ function MatchRow({ m, index }: { m: DbMatch; index: number }) {
               </div>
             )}
           </div>
-          <div className="flex items-center gap-3 min-w-0" style={{ width: "200px" }}>
+          <div className="flex items-center gap-3 flex-1 min-w-0">
             <TeamLogoFromDb logo={m.away_logo} name={m.away_team} size={42} />
             <span className={cn("font-bold truncate", "text-[#051937]")} style={{ fontSize: "16px" }}>{m.away_short || m.away_team}</span>
           </div>
