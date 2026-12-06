@@ -532,7 +532,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="hidden lg:block self-start sticky top-[120px]" style={{ marginTop: "-4px" }}>
+          <aside className="hidden lg:block self-start sticky top-[120px]" style={{ marginTop: "-32px" }}>
             {/* Hockey banner */}
             <Link href="/zacni-hrat" className="block px-5 py-4 mb-3" style={{ borderRadius: "3px", background: "#051937" }}>
               <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>CHCEM ZAČAŤ HRAŤ</h3>
