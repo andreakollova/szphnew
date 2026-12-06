@@ -32,13 +32,12 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
   }, []);
 
   return (
-    <Link href={matchUrl} className="absolute hidden lg:flex flex-col" style={{
+    <Link href={matchUrl} className="absolute hidden lg:flex flex-col overflow-hidden" style={{
       right: "3%", bottom: "clamp(30px, 5vw, 60px)", width: "clamp(280px, 20vw, 380px)",
       background: "rgba(5,25,55,0.88)",
       backdropFilter: "blur(20px)",
       WebkitBackdropFilter: "blur(20px)",
       borderRadius: "3px",
-      border: "1px solid rgba(255,255,255,0.08)",
       boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
     }}>
       {/* Gradient bar */}
@@ -86,7 +85,7 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
       </div>
 
       {/* Footer — white bg with league logo, date, venue, QR */}
-      <div className="flex items-center gap-3" style={{ padding: "clamp(14px, 1.2vw, 20px) clamp(20px, 1.6vw, 32px)", background: "#ffffff", borderRadius: "0 0 3px 3px" }}>
+      <div className="flex items-center gap-3" style={{ padding: "clamp(14px, 1.2vw, 20px) clamp(20px, 1.6vw, 32px)", background: "#ffffff" }}>
         {(nextMatch.league || "").toLowerCase().includes("česká") ? (
           <img src="/images/logo-ceska-liga.webp" alt="" style={{ width: "clamp(20px, 1.6vw, 28px)", height: "clamp(20px, 1.6vw, 28px)", objectFit: "contain" }} />
         ) : (nextMatch.league || "").toLowerCase().includes("eurohockey") ? (
