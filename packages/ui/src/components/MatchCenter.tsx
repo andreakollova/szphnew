@@ -392,8 +392,6 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 )}
                 style={{
                   fontSize: "12px", letterSpacing: "0.08em",
-                  background: active ? "rgba(1,45,116,0.06)" : "transparent",
-                  borderRadius: "3px",
                 }}
               >
                 <div className="relative shrink-0" style={{ width: 22, height: 22, opacity: active ? 1 : 0.35 }}>
