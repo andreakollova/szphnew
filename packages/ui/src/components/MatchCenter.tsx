@@ -528,6 +528,7 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
             )}
           </div>
         </div>
+      </div>
 
       {/* Zápasy grid s paginovaním */}
       {list.length === 0 ? (
