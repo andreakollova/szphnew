@@ -98,7 +98,7 @@ function MatchTicket({ nextMatch }: { nextMatch: NextMatch }) {
             {day}. {month} · {time}
           </p>
           {nextMatch.venue && (
-            <p className="text-[#64748b] font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
+            <p className="text-[#051937] font-semibold mt-0.5" style={{ fontSize: "clamp(8px, 0.65vw, 11px)" }}>{nextMatch.venue}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
