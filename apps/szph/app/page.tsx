@@ -605,7 +605,7 @@ export default async function SzphHome() {
                 <Image src="/images/podcastlogo2.webp" alt="SZPH Podcast" fill className="object-contain object-left" sizes="180px" />
               </div>
 
-              <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "clamp(1.3rem, 2vw, 1.7rem)" }}>
+              <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "clamp(1.5rem, 2.2vw, 1.9rem)" }}>
                 Rozhovor o infraštruktúre a výstavbe<br />nového štadióna
               </h3>
               <p className="mb-1">
@@ -613,7 +613,7 @@ export default async function SzphHome() {
                   Richard Garaj / Matej Boho
                 </span>
               </p>
-              <p className="text-white mt-3 mb-4" style={{ fontSize: "13px", fontWeight: 500 }}>
+              <p className="text-white mt-3 mb-4" style={{ fontSize: "14px", fontWeight: 500 }}>
                 Rozhovory s hráčmi, trénermi a funkcionármi slovenského pozemného hokeja.
               </p>
 
@@ -758,7 +758,7 @@ export default async function SzphHome() {
                 </div>
                 {/* Tag */}
                 <div className="px-3 py-2.5 flex items-center gap-2" style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-                  <span className="font-bold text-[#051937]" style={{ fontSize: "11px" }}>{p.name}</span>
+                  <span className="font-bold text-[#051937]" style={{ fontSize: "13px" }}>{p.name}</span>
                 </div>
               </Link>
             ))}
@@ -900,10 +900,10 @@ export default async function SzphHome() {
             style={{ borderTop: "1px solid rgba(1,45,116,0.06)" }}
           >
             <div className="min-w-0">
-              <p className="font-bold text-[#051937]" style={{ fontSize: "13px" }}>
+              <p className="font-bold text-[#051937]" style={{ fontSize: "15px" }}>
                 Máte záujem stať sa partnerom SZPH?
               </p>
-              <p className="text-[#94a3b8]" style={{ fontSize: "11px" }}>
+              <p className="text-[#94a3b8]" style={{ fontSize: "13px" }}>
                 Kontaktujte nás pre viac informácií o partnerstve
               </p>
             </div>
