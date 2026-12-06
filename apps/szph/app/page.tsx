@@ -582,11 +582,9 @@ export default async function SzphHome() {
           PODCAST
           ═══════════════════════════════════════════════════ */}
       <section
-        className="relative py-10 md:py-16 mx-2 sm:mx-4 md:mx-8 overflow-hidden"
+        className="relative py-10 md:py-16 overflow-hidden"
         style={{
-          borderRadius: "20px 20px 20px 20px",
           background: "linear-gradient(135deg, #020e1f 0%, #051937 25%, #071e42 50%, #020e1f 75%, #041530 100%)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 40px rgba(5,25,55,0.4)",
         }}
       >
         {/* Glass shimmer overlay */}
