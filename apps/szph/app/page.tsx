@@ -399,7 +399,7 @@ export default async function SzphHome() {
               <div
                 className="relative overflow-hidden -mx-6 px-0 sm:mx-0 sm:px-0"
                 style={{
-                  background: "linear-gradient(135deg, #051937 0%, #012d74 100%)",
+                  background: "linear-gradient(135deg, #020e1f 0%, #051937 25%, #071e42 50%, #020e1f 75%, #041530 100%)",
                   borderRadius: "3px",
                   padding: "clamp(20px, 2vw, 32px)",
                 }}
