@@ -89,9 +89,9 @@ export function HomePodcastVideo({ id, url }: { id: string; url: string }) {
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="flex items-center justify-center rounded-full transition-all duration-300 "
-            style={{ width: "64px", height: "64px", background: "#d80027", boxShadow: "0 0 0 12px rgba(216,0,39,0.2)" }}
+            style={{ width: "64px", height: "64px", background: "#ffffff", boxShadow: "0 0 0 12px rgba(255,255,255,0.2)" }}
           >
-            <svg className="h-6 w-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="h-6 w-6 text-[#051937] ml-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
           </div>
