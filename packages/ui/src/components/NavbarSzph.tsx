@@ -309,7 +309,7 @@ function LangSelector({ scrolled }: { scrolled: boolean }) {
         className={cn("flex items-center justify-center h-8 px-1 rounded transition-all duration-300", "hover:bg-white/10")}
         aria-label="Jazyk"
       >
-        <div className="overflow-hidden" style={{ width: 20, height: 14, borderRadius: "2px" }}>
+        <div className="overflow-hidden" style={{ width: 20, height: 14, borderRadius: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={isEn ? "https://flagcdn.com/w40/gb.png" : "https://flagcdn.com/w40/sk.png"} alt={isEn ? "EN" : "SK"} width={20} height={14} style={{ width: 20, height: 14, objectFit: "cover" }} />
         </div>
@@ -337,7 +337,7 @@ function LangSelector({ scrolled }: { scrolled: boolean }) {
               className="flex items-center gap-3 w-full px-4 py-2.5 text-[#051937] hover:bg-[#051937]/[0.04] transition-colors"
               style={{ fontSize: "12px", fontWeight: 600 }}
             >
-              <div className="overflow-hidden" style={{ width: 22, height: 15, borderRadius: "2px" }}>
+              <div className="overflow-hidden" style={{ width: 22, height: 15, borderRadius: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://flagcdn.com/w40/sk.png" alt="SK" width={22} height={15} style={{ width: 22, height: 15, objectFit: "cover" }} />
               </div>
@@ -348,7 +348,7 @@ function LangSelector({ scrolled }: { scrolled: boolean }) {
               className="flex items-center gap-3 w-full px-4 py-2.5 text-[#051937] hover:bg-[#051937]/[0.04] transition-colors"
               style={{ fontSize: "12px", fontWeight: 600 }}
             >
-              <div className="overflow-hidden" style={{ width: 22, height: 15, borderRadius: "2px" }}>
+              <div className="overflow-hidden" style={{ width: 22, height: 15, borderRadius: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="https://flagcdn.com/w40/gb.png" alt="EN" width={22} height={15} style={{ width: 22, height: 15, objectFit: "cover" }} />
               </div>
