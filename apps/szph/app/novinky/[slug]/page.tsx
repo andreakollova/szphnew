@@ -409,7 +409,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           <div className="pr-0 lg:pr-10 xl:pr-14">
 
             {/* Title */}
-            <div className="mb-8">
+            <div className="mb-4">
               <span
                 className={`inline-block px-2.5 py-1 font-bold uppercase mb-4 ${CATEGORY_COLORS[article.category] ?? CATEGORY_COLORS.novinky}`}
                 style={{ fontSize: "9px", letterSpacing: "0.1em", borderRadius: "3px" }}
@@ -433,7 +433,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
             {/* Excerpt */}
             {article.excerpt && (
-              <p className="text-[#051937] font-semibold mb-8" style={{ fontSize: "17px", lineHeight: 1.7 }}>
+              <p className="text-[#051937] font-semibold mb-6" style={{ fontSize: "17px", lineHeight: 1.7 }}>
                 {article.excerpt}
               </p>
             )}
@@ -550,7 +550,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 <Link
                   key={a.id}
                   href={`/novinky/${a.slug}`}
-                  className="group flex gap-3.5 px-5 py-4 transition-colors hover:bg-[#f8f9fa]"
+                  className="flex gap-3.5 px-5 py-4"
                   style={{ borderBottom: i < relatedArticles.length - 1 ? "1px solid rgba(1,45,116,0.05)" : "none" }}
                 >
                   {a.cover_image_url && (
@@ -559,13 +559,13 @@ export default async function ArticleDetailPage({ params }: Props) {
                         src={a.cover_image_url}
                         alt={a.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover"
                         sizes="72px"
                       />
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-[#051937] leading-snug line-clamp-2 group-hover:text-[#012d74] transition-colors" style={{ fontSize: "11px" }}>
+                    <h4 className="font-bold text-[#051937] leading-snug line-clamp-2" style={{ fontSize: "11px" }}>
                       {a.title}
                     </h4>
                     {a.published_at && (
@@ -580,7 +580,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               {/* View all */}
               <Link
                 href="/novinky"
-                className="flex items-center justify-between px-5 py-3.5 font-bold text-[#012d74] hover:bg-[#f0f4fa] transition-colors"
+                className="flex items-center justify-between px-5 py-3.5 font-bold text-[#051937]"
                 style={{ fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", borderTop: "1px solid rgba(1,45,116,0.06)" }}
               >
                 Všetky články
