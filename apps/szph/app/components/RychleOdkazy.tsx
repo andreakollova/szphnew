@@ -7,8 +7,6 @@ const MOCK_ARTICLES = [
   { title: "Bronz pre slovenské reprezentantky na EuroHockey 5s U16", slug: "bronz-eurohockey-u16" },
   { title: "Rozhodca Michal Korim absolvoval medzinárodný seminár", slug: "korim-u4e-seminar" },
   { title: "Šarlota Medviková v Youth Leadership Committee", slug: "medvikova-youth-leadership" },
-  { title: "Program Olympiáda 2036 rozvíja slovenský hokej", slug: "program-olympiada-2036" },
-  { title: "Ženská reprezentácia na Indoor Championship II", slug: "zenska-rep-indoor" },
 ];
 
 export function RychleOdkazy() {
