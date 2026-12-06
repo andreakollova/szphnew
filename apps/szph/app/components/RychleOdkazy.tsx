@@ -16,6 +16,33 @@ export function RychleOdkazy() {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Banners */}
+      <Link
+        href="/zacni-hrat"
+        className="block px-5 py-4"
+        style={{ borderRadius: "3px", background: "#051937" }}
+      >
+        <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
+          CHCEM ZAČAŤ HRAŤ
+        </h3>
+        <p className="text-white/60 mt-1 font-semibold" style={{ fontSize: "10px" }}>
+          Nájdi klub a pridaj sa k tímu
+        </p>
+      </Link>
+
+      <Link
+        href="/eshop"
+        className="block px-5 py-4"
+        style={{ borderRadius: "3px", background: "#d80027" }}
+      >
+        <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
+          OFICIÁLNY E-SHOP
+        </h3>
+        <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>
+          Dresy, merch a vybavenie
+        </p>
+      </Link>
+
       {/* Najčítanejšie */}
       <div>
         <h3 className="font-garet font-bold italic text-[#051937] uppercase mb-3" style={{ fontSize: "14px", letterSpacing: "0.04em" }}>
@@ -60,33 +87,6 @@ export function RychleOdkazy() {
           ))}
         </div>
       </div>
-
-      {/* Banners */}
-      <Link
-        href="/zacni-hrat"
-        className="block px-5 py-4"
-        style={{ borderRadius: "3px", background: "#051937" }}
-      >
-        <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
-          CHCEM ZAČAŤ HRAŤ
-        </h3>
-        <p className="text-white/60 mt-1 font-semibold" style={{ fontSize: "10px" }}>
-          Nájdi klub a pridaj sa k tímu
-        </p>
-      </Link>
-
-      <Link
-        href="/eshop"
-        className="block px-5 py-4"
-        style={{ borderRadius: "3px", background: "#d80027" }}
-      >
-        <h3 className="font-garet font-bold italic text-white leading-tight" style={{ fontSize: "16px" }}>
-          OFICIÁLNY E-SHOP
-        </h3>
-        <p className="text-white/80 mt-1 font-semibold" style={{ fontSize: "10px" }}>
-          Dresy, merch a vybavenie
-        </p>
-      </Link>
     </div>
   );
 }
