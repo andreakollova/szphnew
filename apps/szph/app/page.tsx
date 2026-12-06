@@ -446,7 +446,7 @@ export default async function SzphHome() {
                       { title: "Reportáž s Olympioničkou - Alena Kyselicová", image: "/images/pinned-kyselicova.webp", slug: "reportaz-alena-kyselicova" },
                     ].map((article) => (
                       <Link key={article.slug} href={`/novinky/${article.slug}`} className="group block overflow-hidden" style={{ borderRadius: "3px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                        <div className="relative overflow-hidden" style={{ height: "260px" }}>
+                        <div className="relative overflow-hidden" style={{ height: "200px" }}>
                           <Image src={article.image} alt={article.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.7) 50%, rgba(1,45,116,0.4) 80%)" }} />
                           <div className="absolute bottom-0 left-0 right-0 px-4 pb-4">
@@ -538,6 +538,10 @@ export default async function SzphHome() {
                       );
                     })}
                 </div>
+                <Link href="/zapasy" className="flex items-center justify-center gap-1.5 mt-3 font-bold text-[#051937] hover:text-[#012d74] transition-colors" style={{ fontSize: "11px" }}>
+                  Zobraziť všetko
+                  <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                </Link>
 
               </div>
 
