@@ -386,12 +386,14 @@ export function MatchCenter({ matches, className, pageSize = 100 }: MatchCenterP
                 key={tab.key}
                 onClick={() => toggleSection(tab.key)}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2.5 font-bold uppercase transition-all",
+                  "flex items-center gap-2 px-4 py-2 font-bold uppercase transition-all",
                   active ? "text-[#051937]" : "text-[#94a3b8]"
                 )}
                 style={{
                   fontSize: "11px", letterSpacing: "0.08em",
-                  borderBottom: active ? "3px solid #051937" : "3px solid transparent",
+                  background: "#ffffff",
+                  border: active ? "1.5px solid #051937" : "1px solid rgba(1,45,116,0.1)",
+                  borderRadius: "24px",
                 }}
               >
                 <div className="relative shrink-0" style={{ width: 18, height: 18, opacity: active ? 1 : 0.4 }}>
