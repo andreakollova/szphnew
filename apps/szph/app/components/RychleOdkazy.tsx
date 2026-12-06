@@ -15,23 +15,23 @@ export function RychleOdkazy() {
           alt="Začni hrať"
           fill
           className="object-cover"
-          style={{ objectPosition: "center 40%" }}
+          style={{ objectPosition: "center 55%" }}
           sizes="320px"
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.6) 50%, rgba(1,45,116,0.2) 85%)" }}
+          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.7) 55%, rgba(1,45,116,0.35) 90%)" }}
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
             Začni hrať pozemný hokej!
           </h3>
           <span
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 font-bold text-[#051937]"
-            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "3px", letterSpacing: "0.04em" }}
+            className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
+            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
           >
             Začať hrať
-            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+            <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </span>
         </div>
       </Link>
@@ -51,18 +51,18 @@ export function RychleOdkazy() {
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.6) 50%, rgba(1,45,116,0.2) 85%)" }}
+          style={{ background: "linear-gradient(to top, rgba(1,45,116,0.95) 0%, rgba(1,45,116,0.7) 55%, rgba(1,45,116,0.35) 90%)" }}
         />
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <h3 className="font-garet font-bold italic text-white leading-tight mb-3" style={{ fontSize: "18px" }}>
             Oficiálny e-shop
           </h3>
           <span
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 font-bold text-[#051937]"
-            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "3px", letterSpacing: "0.04em" }}
+            className="inline-flex items-center gap-1 px-5 py-2.5 font-extrabold text-[#051937]"
+            style={{ fontSize: "11px", background: "#ffffff", borderRadius: "20px", letterSpacing: "0.04em" }}
           >
             Zobraziť eshop
-            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+            <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </span>
         </div>
       </Link>
